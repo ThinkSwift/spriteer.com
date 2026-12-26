@@ -26,7 +26,7 @@ def home(l):
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'WebSite', '@id': ORIGIN + '/#site', 'name': 'Spriteer', 'url': ORIGIN + '/', 'publisher': {'@id': ORG['@id']}},
         {'@type': 'SoftwareApplication', 'name': 'Spriteer', 'url': 'https://apps.apple.com/app/id6796374506', 'image': ORIGIN + '/icon-app.png', 'operatingSystem': 'iOS, iPadOS, macOS',
-         'applicationCategory': 'DesignApplication', 'description': 'Draw 8×8 pixel characters and send them to war as your army.', 'author': {'@id': ORG['@id']}, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}}, ORG]}
+         'applicationCategory': 'DesignApplication', 'description': 'Draw 8×8 pixel characters and send them to war as your army.', 'author': {'@id': ORG['@id']}}, ORG]}
     alt = ''.join(f'<link rel="alternate" hreflang="{m}" href="{ORIGIN}{place(m)}">\n' for m in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{ORIGIN}/">\n'
     t = (lambda k: f' data-w="{k}"') if l == 'en' else (lambda k: '')
     return f'''<!doctype html>
@@ -64,7 +64,7 @@ def home(l):
 <a class="store" href="{STORE}" data-at="top"><img src="/icon-app.png" width="56" height="56" alt=""><span><b>Spriteer</b>App Store</span></a>
 </section>
 <section class="war"><h2{t('army')}>{esc(w['army'])}</h2>
-<div class="screens" dir="ltr"><img src="/draw/army.webp" width="720" height="1565" loading="lazy" alt="Spriteer: {esc(w['h1'])}"><img src="/draw/fight.webp" width="720" height="1565" loading="lazy" alt="Spriteer: {esc(w['army'])}"><img src="/draw/won.webp" width="720" height="1565" loading="lazy" alt="Spriteer: {esc(w['won'])}"></div>
+<div class="screens" dir="ltr"><img src="/draw/army-1.webp" width="720" height="1565" loading="lazy" alt="Spriteer: {esc(w['h1'])}"><img src="/draw/fight.webp" width="720" height="1565" loading="lazy" alt="Spriteer: {esc(w['army'])}"><img src="/draw/won.webp" width="720" height="1565" loading="lazy" alt="Spriteer: {esc(w['won'])}"></div>
 <a class="store" href="{STORE}" data-at="end"><img src="/icon-app.png" width="56" height="56" alt=""><span><b>Spriteer</b>App Store</span></a>
 </section>
 </main>
