@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://spriteer.com/</loc></url>
-  <url><loc>https://spriteer.com/moments/</loc></url>
-  <url><loc>https://spriteer.com/privacy/</loc></url>
-  <url><loc>https://spriteer.com/support/</loc></url>
   <url><loc>https://spriteer.com/ar/</loc></url>
   <url><loc>https://spriteer.com/de/</loc></url>
   <url><loc>https://spriteer.com/es/</loc></url>
@@ -22,4 +19,6 @@
   <url><loc>https://spriteer.com/vi/</loc></url>
   <url><loc>https://spriteer.com/zh-hans/</loc></url>
   <url><loc>https://spriteer.com/zh-hant/</loc></url>
+  <url><loc>https://spriteer.com/support/</loc></url>
+  <url><loc>https://spriteer.com/privacy/</loc></url>
 </urlset>

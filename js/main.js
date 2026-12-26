@@ -9,7 +9,7 @@ import * as Skin from "./skinpng.js";
 import { track } from "./track.js";
 import { t, tn, applyI18n } from "./i18n.js?v=2";
 
-const APP_STORE = "https://apps.apple.com/app/id6796374506";
+const APP_STORE = "https://apps.apple.com/app/apple-store/id6796374506";
 const SKETCHES = ["hero", "slime", "ghost", "duck", "goblin", "skeleton", "bat", "crab", "zombie", "monkey", "snake", "spider", "mole", "bee", "jelly"];
 const RIVALS = ["goblin", "skeleton", "zombie", "slime", "ghost", "spider"];
 const RED = 0xd81e2cff >>> 0;
@@ -427,7 +427,7 @@ async function openInApp(m) {
   const t0 = Date.now();
   window.location.href = "spriteer://c/?own=1" + frag;
   setTimeout(() => {
-    if (document.visibilityState === "visible" && Date.now() - t0 < 2500) window.location.href = APP_STORE + "?ct=web-sp-open";
+    if (document.visibilityState === "visible" && Date.now() - t0 < 2500) window.location.href = APP_STORE + "?pt=127703987&ct=web-sp-open&mt=8";
   }, 1400);
 }
 
@@ -482,7 +482,7 @@ async function boot() {
     if (es.some((e) => e.isIntersecting)) { const c = state.room.counts(); track("house_open", { residents: String(c.residents), guests: String(c.guests) }); o.disconnect(); }
   }).observe($("#house"));
   await readChallenge();
-  for (const a of document.querySelectorAll("a[data-store]")) a.href = `${APP_STORE}?ct=${a.dataset.store}`;
+  for (const a of document.querySelectorAll("a[data-store]")) a.href = `${APP_STORE}?pt=127703987&ct=${a.dataset.store}&mt=8`;
 }
 
 boot();

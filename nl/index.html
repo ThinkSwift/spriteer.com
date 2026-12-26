@@ -1,146 +1,66 @@
 <!doctype html>
-<html lang="nl" data-lang="nl">
+<html lang="nl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Spriteer: Pixel Art Tekenen — Maak je eigen personage</title>
-  <meta name="description" content="Één 8×8-frame per pose — dat is de hele regel. Teken een skin en 38 echte arcadespellen dragen hem meteen. Deel hem, wissel hem, open hem in Pythoneer.">
-  <link rel="canonical" href="https://spriteer.com/nl/">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261108">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261108">
-  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=20261108">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261108">
-  <meta name="apple-itunes-app" content="app-id=6796374506">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Spriteer: Pixel Art Tekenen — Maak je eigen personage">
-  <meta property="og:description" content="Één 8×8-frame per pose — dat is de hele regel. Teken een skin en 38 echte arcadespellen dragen hem meteen. Deel hem, wissel hem, open hem in Pythoneer.">
-  <meta property="og:image" content="https://spriteer.com/og.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/css/site.css?v=11">
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Spriteer","operatingSystem":"iOS, iPadOS, macOS",
-   "applicationCategory":"GameApplication","url":"https://apps.apple.com/app/id6796374506","image":"https://spriteer.com/icon-app.png",
-   "author":{"@type":"Organization","name":"Swiftian Inc.","url":"https://swiftian.com/"}}
-  </script>
-  <!-- family-ld:start -->
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://swiftian.com/#org", "name": "Swiftian Inc.", "url": "https://swiftian.com/", "logo": "https://swiftian.com/apple-touch-icon.png", "sameAs": ["https://pythoneer.io/", "https://spriteer.com/", "https://iflipbook.com/", "https://coordigo.com/"]}</script>
-  <!-- family-ld:end -->
-  <!-- hreflang:start -->
-  <link rel="alternate" hreflang="en" href="https://spriteer.com/">
-  <link rel="alternate" hreflang="ar" href="https://spriteer.com/ar/">
-  <link rel="alternate" hreflang="de" href="https://spriteer.com/de/">
-  <link rel="alternate" hreflang="es" href="https://spriteer.com/es/">
-  <link rel="alternate" hreflang="fr" href="https://spriteer.com/fr/">
-  <link rel="alternate" hreflang="hi" href="https://spriteer.com/hi/">
-  <link rel="alternate" hreflang="id" href="https://spriteer.com/id/">
-  <link rel="alternate" hreflang="it" href="https://spriteer.com/it/">
-  <link rel="alternate" hreflang="ja" href="https://spriteer.com/ja/">
-  <link rel="alternate" hreflang="ko" href="https://spriteer.com/ko/">
-  <link rel="alternate" hreflang="nl" href="https://spriteer.com/nl/">
-  <link rel="alternate" hreflang="pt-BR" href="https://spriteer.com/pt-br/">
-  <link rel="alternate" hreflang="ru" href="https://spriteer.com/ru/">
-  <link rel="alternate" hreflang="sv" href="https://spriteer.com/sv/">
-  <link rel="alternate" hreflang="th" href="https://spriteer.com/th/">
-  <link rel="alternate" hreflang="tr" href="https://spriteer.com/tr/">
-  <link rel="alternate" hreflang="vi" href="https://spriteer.com/vi/">
-  <link rel="alternate" hreflang="zh-Hans" href="https://spriteer.com/zh-hans/">
-  <link rel="alternate" hreflang="zh-Hant" href="https://spriteer.com/zh-hant/">
-  <link rel="alternate" hreflang="x-default" href="https://spriteer.com/">
-  <!-- hreflang:end -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://spriteer.com/#site","name":"Spriteer","url":"https://spriteer.com/","publisher":{"@id":"https://swiftian.com/#org"}}</script>
-<link rel="stylesheet" href="https://swiftian.com/assets/bar.css?v=3">
-<script src="https://swiftian.com/assets/bar.js?v=2" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spriteer · Teken je held</title>
+<meta name="description" content="Teken je held. Jouw leger in de oorlog.">
+<meta name="theme-color" content="#e6effc">
+<link rel="canonical" href="https://spriteer.com/nl/">
+<link rel="alternate" hreflang="en" href="https://spriteer.com/">
+<link rel="alternate" hreflang="ar" href="https://spriteer.com/ar/">
+<link rel="alternate" hreflang="de" href="https://spriteer.com/de/">
+<link rel="alternate" hreflang="es" href="https://spriteer.com/es/">
+<link rel="alternate" hreflang="fr" href="https://spriteer.com/fr/">
+<link rel="alternate" hreflang="hi" href="https://spriteer.com/hi/">
+<link rel="alternate" hreflang="id" href="https://spriteer.com/id/">
+<link rel="alternate" hreflang="it" href="https://spriteer.com/it/">
+<link rel="alternate" hreflang="ja" href="https://spriteer.com/ja/">
+<link rel="alternate" hreflang="ko" href="https://spriteer.com/ko/">
+<link rel="alternate" hreflang="nl" href="https://spriteer.com/nl/">
+<link rel="alternate" hreflang="pt-BR" href="https://spriteer.com/pt-br/">
+<link rel="alternate" hreflang="ru" href="https://spriteer.com/ru/">
+<link rel="alternate" hreflang="sv" href="https://spriteer.com/sv/">
+<link rel="alternate" hreflang="th" href="https://spriteer.com/th/">
+<link rel="alternate" hreflang="tr" href="https://spriteer.com/tr/">
+<link rel="alternate" hreflang="vi" href="https://spriteer.com/vi/">
+<link rel="alternate" hreflang="zh-Hans" href="https://spriteer.com/zh-hans/">
+<link rel="alternate" hreflang="zh-Hant" href="https://spriteer.com/zh-hant/">
+<link rel="alternate" hreflang="x-default" href="https://spriteer.com/">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261108">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261108">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=20261108">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261108">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spriteer">
+<meta property="og:url" content="https://spriteer.com/nl/">
+<meta property="og:title" content="Spriteer · Teken je held">
+<meta property="og:description" content="Teken je held. Jouw leger in de oorlog.">
+<meta property="og:image" content="https://spriteer.com/og.png?v=1">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/draw/site.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://spriteer.com/#site", "name": "Spriteer", "url": "https://spriteer.com/", "publisher": {"@id": "https://swiftian.com/#org"}}, {"@type": "SoftwareApplication", "name": "Spriteer", "url": "https://apps.apple.com/app/id6796374506", "image": "https://spriteer.com/icon-app.png", "operatingSystem": "iOS, iPadOS, macOS", "applicationCategory": "DesignApplication", "description": "Draw 8×8 pixel characters and send them to war as your army.", "author": {"@id": "https://swiftian.com/#org"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "Organization", "@id": "https://swiftian.com/#org", "name": "Swiftian Inc.", "url": "https://swiftian.com/", "logo": "https://swiftian.com/apple-touch-icon.png"}]}</script>
 </head>
 <body>
-<!-- app-menu --><div class="sb" role="navigation" aria-label="Swiftian"><div class="sb-in"><a class="sb-home" href="https://swiftian.com/" data-app="SW" aria-label="Swiftian" title="Swiftian"><img class="px" src="https://swiftian.com/assets/bar/sw-32.png" srcset="https://swiftian.com/assets/bar/sw-32.png 1x, https://swiftian.com/assets/bar/sw-64.png 2x, https://swiftian.com/assets/bar/sw-96.png 3x" width="32" height="32" alt=""></a><span class="sb-sp"></span><div class="sb-apps"><div class="sb-c"><span class="sb-l" aria-hidden="true">Education</span><a class="sb-i" href="https://swiftian.com/ea/" data-app="EA" aria-label="English Accents" title="English Accents"><img class="px" src="https://swiftian.com/assets/tabs/ea-32.png" srcset="https://swiftian.com/assets/tabs/ea-32.png 1x, https://swiftian.com/assets/tabs/ea-64.png 2x, https://swiftian.com/assets/tabs/ea-96.png 3x" width="32" height="32" alt=""></a><a class="sb-i" href="https://swiftian.com/mu/" data-app="Mu" aria-label="Multiplication &amp; Times Tables" title="Multiplication &amp; Times Tables"><img src="https://swiftian.com/assets/tabs/cf-32.png" srcset="https://swiftian.com/assets/tabs/cf-32.png 1x, https://swiftian.com/assets/tabs/cf-64.png 2x, https://swiftian.com/assets/tabs/cf-96.png 3x" width="32" height="32" alt=""></a></div><i class="sb-d" aria-hidden="true"></i><div class="sb-c"><span class="sb-l" aria-hidden="true">Art</span><a class="sb-i" href="https://iflipbook.com/" data-app="iF" aria-label="iFlipbook" title="iFlipbook"><img src="https://swiftian.com/assets/menu/if-32.png" srcset="https://swiftian.com/assets/menu/if-32.png 1x, https://swiftian.com/assets/menu/if-64.png 2x" width="32" height="32" alt=""></a><a class="sb-i" href="https://coordigo.com/" data-app="Co" aria-label="CoordiGo" title="CoordiGo"><img class="px" src="https://swiftian.com/assets/tabs/site-coordigo-32.png" srcset="https://swiftian.com/assets/tabs/site-coordigo-32.png 1x, https://swiftian.com/assets/tabs/site-coordigo-64.png 2x, https://swiftian.com/assets/tabs/site-coordigo-96.png 3x" width="32" height="32" alt=""></a></div><i class="sb-d" aria-hidden="true"></i><div class="sb-c"><span class="sb-l" aria-hidden="true">Games</span><a class="sb-i" href="https://pythoneer.io/" data-app="Py" aria-label="Pythoneer" title="Pythoneer"><img class="px" src="https://swiftian.com/assets/tabs/site-pythoneer-32.png" srcset="https://swiftian.com/assets/tabs/site-pythoneer-32.png 1x, https://swiftian.com/assets/tabs/site-pythoneer-64.png 2x, https://swiftian.com/assets/tabs/site-pythoneer-96.png 3x" width="32" height="32" alt=""></a><a class="sb-i" href="/nl/" aria-current="page" data-app="Sp" aria-label="Spriteer" title="Spriteer"><img class="px" src="https://swiftian.com/assets/menu/sp-32.png" srcset="https://swiftian.com/assets/menu/sp-32.png 1x, https://swiftian.com/assets/menu/sp-64.png 2x" width="32" height="32" alt=""></a></div></div></div></div><!-- /app-menu -->
-  <div class="wrap">
-    <nav class="tabs-bar" aria-label="Spriteer"><img src="/icon-app.png" alt="" class="brand" width="32" height="32"><div class="tabs"><a class="tab" href="/" aria-current="page">Spriteer</a><a class="tab" href="/moments/">Moments</a></div></nav>
-
-    <section class="newin" aria-label="New in Spriteer">
-      <figure class="page">
-        <div class="pic"><img src="/media/new42/page-975.webp" srcset="/media/new42/page-975.webp 975w, /media/new42/page-1950.webp 1950w" sizes="(max-width:760px) calc(100vw - 32px), 539px" width="975" height="731" alt="" fetchpriority="high"></div>
-        <figcaption><p class="t" data-i18n="new_page_t">Een pagina voor elk personage.</p><p class="s" data-i18n="new_page_s">Speel ermee, bewerk het, daag iemand uit, bewaar de kaart.</p></figcaption>
-      </figure>
-      <figure class="cast">
-        <div class="pic"><img src="/media/new42/cast-975.webp" srcset="/media/new42/cast-975.webp 975w, /media/new42/cast-1950.webp 1950w" sizes="(max-width:760px) calc(100vw - 32px), 539px" width="975" height="731" alt=""></div>
-        <figcaption><p class="t" data-i18n="new_cast_t">Jouw cast.</p><p class="s" data-i18n="new_cast_s">Elk personage dat je maakte, als kaart.</p></figcaption>
-      </figure>
-    </section>
-
-    <section id="challenge" class="panel" hidden>
-      <canvas id="challenge-art" width="96" height="96" aria-hidden="true"></canvas>
-      <div>
-        <h2 id="challenge-name" data-i18n="challenge_default">Een uitdaging</h2>
-        <p class="lede" data-i18n="challenge_lede">Je vechter staat hieronder klaar — tik op een punt om hem van jou te maken en druk dan op Spelen. Spring binnen 30 seconden 3 keer op de uitdager.</p>
-      </div>
-    </section>
-
-    <section id="draw" class="panel">
-      <h1 data-i18n="h1">Drie frames. Elk spel.</h1>
-      <canvas id="stage" data-i18n-aria="live"></canvas>
-      <h2 class="mk-title" data-i18n="mk_title">Geef hem je eigen draai.</h2>
-      <div id="goal"><span class="hint-dot" aria-hidden="true"></span><span id="goal-note" data-i18n="mk_hint">Tik op het knipperende punt – of op welk punt je maar wilt.</span></div>
-      <div id="poses" role="tablist">
-        <button class="pose on" data-pose="idle" role="tab" aria-selected="true"><canvas></canvas><span class="label" data-i18n="idle">Stil</span></button>
-        <button class="pose" data-pose="walk" role="tab" aria-selected="false"><canvas></canvas><span class="label" data-i18n="walk">Lopen</span></button>
-        <button class="pose" data-pose="die" role="tab" aria-selected="false"><canvas></canvas><span class="label" data-i18n="die">Doodgaan</span></button>
-      </div>
-      <canvas id="big" data-i18n-aria="mk_title"></canvas>
-      <div id="palette" aria-label="Colors"></div>
-      <div class="row">
-        <input id="name" maxlength="24" data-i18n-aria="name_label" value="Hero">
-        <button id="start-over" class="ghost" data-i18n="start_over" hidden>Opnieuw beginnen</button>
-        <button id="play" class="gold btn" data-i18n="mk_locked" disabled>Tik eerst op een punt</button>
-        <button id="another" class="ghost" data-i18n="another">Andere schets</button>
-      </div>
-    </section>
-
-    <section id="duel" class="panel" hidden>
-      <div class="row" style="justify-content:space-between">
-        <h2 id="rival-name" data-i18n="duel_title">Springduel</h2>
-        <button id="quit" class="ghost" data-i18n="close">Sluiten</button>
-      </div>
-      <canvas id="arena" aria-label="Stomp duel"></canvas>
-      <div class="pad">
-        <div class="row"><button data-key="left" data-i18n-aria="move_left">◀</button><button data-key="right" data-i18n-aria="move_right">▶</button></div>
-        <button class="jump" data-key="jump" data-i18n="jump">SPRING</button>
-      </div>
-      <div class="keys" data-i18n="keys_line">← → / A D  Lopen · Space ↑ W  Springen · Esc  Sluiten · Pad: A Springen, B Sluiten</div>
-      <div id="result" hidden>
-        <div id="result-line"></div>
-        <div class="row">
-          <button id="share-last" class="gold btn" data-i18n="challenge_friend">Daag een vriend uit</button>
-          <button id="rematch" data-i18n="rematch">Revanche</button>
-          <button id="draw-next" class="ghost" data-i18n="draw_another">Teken er nog een</button>
-          <button id="to-house" class="ghost" data-i18n="your_house">Jouw huis</button>
-        </div>
-      </div>
-    </section>
-
-    <section id="house" class="panel">
-      <h2 data-i18n="your_house">Jouw huis</h2>
-      <p class="lede" data-i18n="house_lede">Elk personage dat je af hebt, trekt bij je in. Ook de Py's, huisdieren en vissen van Pythoneer wonen hier.</p>
-      <canvas id="room" data-i18n-aria="your_house"></canvas>
-      <div class="counts mono"><span id="house-count"></span><span id="py-count"></span></div>
-      <div class="door">
-        <img src="https://pythoneer.io/icon-app.png" alt="" width="44" height="44">
-        <div style="flex:1" data-i18n="door_sp">De plank, het aquarium en de huisdieren blijven leeg tot je ze uit Pythoneer meeneemt. Je huis gaat met je mee.</div>
-        <a id="to-py" class="btn ghost" href="https://pythoneer.io/nl/?ct=sp-house" data-i18n="visit">Bezoeken</a>
-      </div>
-      <div id="residents"></div>
-      <div class="row" style="margin-top:14px">
-        <a class="btn gold" data-store="web-sp-house" href="https://apps.apple.com/app/id6796374506?ct=web-sp-house" target="_blank" rel="noopener" data-i18n="take_to_app">Neem ze mee naar de app</a>
-        <button id="download" class="ghost" data-i18n="save_png">Huis bewaren als Skin PNG</button>
-      </div>
-    </section>
-
-    <div class="store-row"><a class="appstore" href="https://apps.apple.com/app/id6796374506?ct=web-sp-home" target="_blank" rel="noopener"><img src="/icon-app.png" width="32" height="32" alt=""><span><small>Download on the</small><b>App Store</b></span></a></div>
-
-  <!-- site-footer --><footer class="sf"><span class="sf-c">&copy; 2026 Spriteer &middot; <a href="https://swiftian.com/">Swiftian Inc.</a></span><span class="sf-x"><span class="sf-dot" aria-hidden="true">&middot;</span><a href="/support/" data-sf="support">Support</a></span><span class="sf-x"><span class="sf-dot" aria-hidden="true">&middot;</span><a href="/privacy/" data-sf="privacy">Privacy</a></span><span class="sf-x"><span class="sf-dot" aria-hidden="true">&middot;</span><a class="mail email" data-u="hello" data-d="swiftian.com" href="#" aria-label="Email us" title="Email us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a></span></footer><!-- /site-footer -->
-  </div>
-  <div id="toast" hidden></div>
-  <script type="module" src="/js/track.js"></script>
-  <script type="module" src="/js/main.js?v=14"></script>
-  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "22ac580328004149a0c8370a0eeda913"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- made by tools/site.py -->
+<main>
+<section class="hero">
+<h1>Teken je held</h1>
+<div class="desk" dir="ltr"><canvas id="grid" width="8" height="8" role="img" aria-label="8 × 8"></canvas><div class="paint" id="paint"></div></div>
+<div class="field"><canvas id="field" width="112" height="84" aria-hidden="true"></canvas></div>
+<a class="store" href="https://apps.apple.com/app/apple-store/id6796374506?pt=127703987&amp;ct=web-sp-home&amp;mt=8" data-at="top"><img src="/icon-app.png" width="56" height="56" alt=""><span><b>Spriteer</b>App Store</span></a>
+</section>
+<section class="war"><h2>Jouw leger in de oorlog</h2>
+<div class="screens" dir="ltr"><img src="/draw/army.webp" width="720" height="1565" loading="lazy" alt="Spriteer: Teken je held"><img src="/draw/fight.webp" width="720" height="1565" loading="lazy" alt="Spriteer: Jouw leger in de oorlog"><img src="/draw/won.webp" width="720" height="1565" loading="lazy" alt="Spriteer: Gewonnen!"></div>
+<a class="store" href="https://apps.apple.com/app/apple-store/id6796374506?pt=127703987&amp;ct=web-sp-home&amp;mt=8" data-at="end"><img src="/icon-app.png" width="56" height="56" alt=""><span><b>Spriteer</b>App Store</span></a>
+</section>
+</main>
+<a class="partner" href="https://pythoneer.io/nl/"><span class="say"><b>Programmeer je leger</b><span>Pythoneer</span></span><img src="/draw/map.png" width="136" height="152" loading="lazy" alt=""></a>
+<footer><span dir="ltr">© 2026 Swiftian Inc.</span><a href="/support/">Support</a><a href="/privacy/">Privacy</a></footer>
+<script type="module" src="/draw/draw.js?v=1"></script>
+<script type="module" src="/js/track.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "22ac580328004149a0c8370a0eeda913"}'></script>
 </body>
 </html>
