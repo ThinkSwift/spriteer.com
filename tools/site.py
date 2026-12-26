@@ -10,7 +10,7 @@ links, with css/site.css and js/) are not made here.
 """
 import html, json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
-ORIGIN, V = 'https://spriteer.com', '1'
+ORIGIN, V = 'https://spriteer.com', '2'
 WORDS = json.load(open('tools/words.json')); LANGS = list(WORDS)
 KEYS = ('h1', 'army', 'code', 'support', 'privacy')   # the words on the page
 esc = lambda s: html.escape(s, quote=True)
@@ -60,7 +60,7 @@ def home(l):
 <section class="hero">
 <h1{t('h1')}>{esc(w['h1'])}</h1>
 <div class="desk" dir="ltr"><canvas id="grid" width="8" height="8" role="img" aria-label="8 × 8"></canvas><div class="paint" id="paint"></div></div>
-<div class="field"><canvas id="field" width="112" height="84" aria-hidden="true"></canvas></div>
+<div class="field"><canvas id="field" width="200" height="128" aria-hidden="true"></canvas></div>
 <a class="store" href="{STORE}" data-at="top"><img src="/icon-app.png" width="56" height="56" alt=""><span><b>Spriteer</b>App Store</span></a>
 </section>
 <section class="war"><h2{t('army')}>{esc(w['army'])}</h2>

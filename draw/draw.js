@@ -20,30 +20,30 @@ $('#paint').append(...COLORS.map((c, i) => { const b = document.createElement('b
   b.onclick = () => { color = rgba(c); for (const o of $('#paint').children) o.setAttribute('aria-pressed', o === b); }; return b; }));
 
 // The field: a green land in the sea. Yours come from the left, blue around them; the enemy from the right, red around them.
-const f = $('#field').getContext('2d'), W = 112, H = 84, TOP = 7, LEFT = 7, land = new OffscreenCanvas(W, H), l = land.getContext('2d');
+const f = $('#field').getContext('2d'), W = 200, H = 128, TOP = 8, LEFT = 10, land = new OffscreenCanvas(W, H), l = land.getContext('2d');
 {
   let s = 11; const r = n => (s = s * 16807 % 2147483647) % n, box = (c, x, y, w, h) => { l.fillStyle = c; l.fillRect(x, y, w, h); };
-  box('#122a40', 0, 0, W, H); for (let i = 0; i < 14; i++) box('#18374f', r(W) - 8, r(H), 10 + r(20), 2 + r(5)); for (let i = 0; i < 16; i++) box('#2a5a76', r(W), r(H), 2, 1);
+  box('#122a40', 0, 0, W, H); for (let i = 0; i < 26; i++) box('#18374f', r(W) - 8, r(H), 10 + r(20), 2 + r(5)); for (let i = 0; i < 16; i++) box('#2a5a76', r(W), r(H), 2, 1);
   const w = W - LEFT * 2, h = H - TOP * 2 - 4; box('#2a5a76', LEFT - 1, TOP + 1, w + 2, h + 5); box('#54402a', LEFT, TOP + 1, w, h + 3); box('#7d6038', LEFT + 1, TOP + 1, w - 2, h + 1); box('#a5d768', LEFT, TOP, w, h); box('#7ac252', LEFT + 1, TOP + 1, w - 2, h - 1);
-  for (let i = 0; i < 9; i++) box('#6cad4b', LEFT + 3 + r(w - 24), TOP + 3 + r(h - 12), 8 + r(14), 3 + r(6));
-  for (let i = 0; i < 34; i++) box(i % 5 ? '#a5d768' : '#ffd34a', LEFT + 3 + r(w - 6), TOP + 3 + r(h - 6), i % 5 ? 2 : 1, 1);
+  for (let i = 0; i < 22; i++) box('#6cad4b', LEFT + 3 + r(w - 24), TOP + 3 + r(h - 12), 8 + r(14), 3 + r(6));
+  for (let i = 0; i < 90; i++) box(i % 5 ? '#a5d768' : '#ffd34a', LEFT + 3 + r(w - 6), TOP + 3 + r(h - 6), i % 5 ? 2 : 1, 1);
 }
 const ring = (fr, x, y, c, flip) => { f.fillStyle = c; const on = (a, b) => a >= 0 && b >= 0 && a < 8 && b < 8 && fr[b * 8 + (flip ? 7 - a : a)] & 0xff;
   for (let b = -1; b < 9; b++) for (let a = -1; a < 9; a++) if (!on(a, b) && (on(a - 1, b) || on(a + 1, b) || on(a, b - 1) || on(a, b + 1))) f.fillRect(x + a, y + b, 1, 1); drawFrame(f, fr, x, y, 1, flip); };
 const FOES = ['zombie', 'slime', 'bat', 'skeleton', 'spider'].map(n => ({ idle: sprite(n + '_idle'), die: sprite(n + '_die') }));
-const ROWS = [12, 25, 38, 51, 63].map(y => y - 1);
-// Every row plays the same small war, each a little later: they come, they meet, the enemy falls, yours goes on.
+const ROWS = [14, 28, 42, 56, 70, 84, 98], T = 11;
+// Every row is a small war of three against three, each a little later: they come, they meet, the enemy falls one by one, yours march on.
 const scene = t => {
   f.drawImage(land, 0, 0);
-  const all = [];
   ROWS.forEach((y, i) => {
-    const T = 9, u = ((t + i * 1.73) % T), meet = 50 + (i % 2) * 8, hop = v => Math.floor(v * 5) % 2;
-    const x = u < 3.4 ? 10 + (meet - 10) * u / 3.4 : u < 5 ? meet + (hop(u * 1.3) ? 2 : 0) : u < 8.4 ? meet + (93 - meet) * (u - 5) / 3.4 : 93, k = i;
-    if (u < 8.7) all.push([y + (u < 3.4 || u > 5 && u < 8.4 ? -hop(u) : 0), () => ring(face, Math.round(x), y + (u < 3.4 || u > 5 && u < 8.4 ? -hop(u) : 0), '#2558ab', false)]);
-    if (u < 5) all.push([y, () => ring(FOES[k].idle, Math.round(u < 3.4 ? 95 - (95 - meet - 10) * u / 3.4 : meet + 10 - (hop(u * 1.3) ? 0 : 1)), y - (u < 3.4 ? hop(u + .1) : 0), '#9c2a22', true)]);
-    else if (u < 5.9 && hop(u * 1.6)) all.push([y, () => drawFrame(f, FOES[k].die, meet + 11, y, 1, true)]);
+    const u = (t + i * 2.9) % T, meet = 84 + i * 5 % 4 * 9, hop = v => Math.floor(v * 5) % 2, down = u < 4 ? 0 : Math.min(3, Math.floor((u - 3.4) / .7)), foe = FOES[i % FOES.length];
+    const walk = u < 3.4 || u > 5.6, front = u < 3.4 ? 38 + (meet - 38) * u / 3.4 : u < 5.6 ? meet + down * 11 : Math.min(180, meet + 33 + (u - 5.6) * 22);
+    for (let k = 2; k >= 0; k--) {
+      const x = Math.round(front - k * 11); if (u < T - .3) ring(face, x + (!walk && !k && hop(u * 1.3) ? 1 : 0), y - (walk ? hop(u + k * .13) : 0), '#2558ab', false);
+      const e = Math.round(u < 3.4 ? 174 - (174 - meet - 10) * u / 3.4 : meet + 10) + k * 11 - (u < 3.4 ? k * 2 * (1 - u / 3.4) | 0 : 0), fell = 4.1 + k * .7;
+      if (u < fell) { if (e < 183) ring(foe.idle, e, y - (u < 3.4 ? hop(u + k * .13 + .1) : 0), '#9c2a22', true); } else if (u < fell + .5 && hop(u * 1.6)) drawFrame(f, foe.die, e, y, 1, true);
+    }
   });
-  all.sort((a, b) => a[0] - b[0]).forEach(([, d]) => d());
 };
 show();
 let seen = true; new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe($('#field'));
